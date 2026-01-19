@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Edwin</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f0f1a, #1c1c2e);
+      color: #f2f2f2;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 60px 40px;
+      animation: fade 0.6s ease;
+    }
+    .page.active { display: flex; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .center {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    h1 { font-size: 3.2rem; margin-bottom: 15px; }
+    h2 { font-size: 2.2rem; margin-bottom: 15px; }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .btns {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      color: #111;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .split {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+    }
+
+    .split.reverse { flex-direction: row-reverse; }
+
+    .split img {
+      width: 38%;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+
+    .text {
+      width: 50%;
+      text-align: center;
+    }
+
+    .stickers { position: relative; }
+    .sticker {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.6;
+    }
+    .s1 { top: -30px; left: -30px; }
+    .s2 { bottom: -30px; right: -30px; }
+
+    video {
+      width: 75%;
+      margin-top: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+
+    @media (max-width: 900px) {
+      .split, .split.reverse { flex-direction: column; }
+      .split img, .text { width: 100%; }
+      video { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGINA 1: PORTADA -->
+  <section class="page active center">
+    <h1>Edwin</h1>
+    <p>
+      Digiste que querias un regalo así que aquí está. Me volví experta en las
+      paginas web así que es lo minimo que podría hacer por ti mejor amigo.
+      <br />
+      Te quise regalar algo unico, que nunca olvidaras porque sabes que soy
+      diferente a los demas, y soy una de las amigas que dejan huella.
+    </p>
+    <div class="btns">
+      <button onclick="go(1)">Comenzar</button>
+    </div>
+  </section>
+
+  <!-- PAGINA 2 -->
+  <section class="page split">
+    <div class="text">
+      <h2>Recuerdo 1</h2>
+      <p>
+        No todos llegan para quedarse,<br>
+        pero tú te quedaste sin pedir permiso.<br>
+        Y eso, aunque parezca simple,<br>
+        es algo que valoro más de lo que digo.
+      </p>
+      <div class="btns">
+<button onclick="go(0)">Atrás</button>
+</div>
+    </div>
+    <img src="FOTO1.jpeg" />
+  </section>
+
+  <!-- PAGINA 3 -->
+  <section class="page split reverse stickers">
+    <span class="sticker s1">⭐</span>
+    <span class="sticker s2">🤍</span>
+    <div class="text">
+      <h2>Recuerdo 2</h2>
+      <p>
+        Hay momentos que no se planean<br>
+        y personas que no se buscan.<br>
+        Aun así, aparecen<br>
+        y cambian la forma en la que uno camina los días.
+      </p>
+    </div>
+    <img src="FOTO2.jpeg" />
+  </section>
+
+  <!-- PAGINA 4 -->
+  <section class="page split">
+    <div class="text">
+      <h2>Recuerdo 3</h2>
+      <p>
+        Gracias por las conversaciones que no necesitaban prisa,<br>
+        por las risas inesperadas<br>
+        y por estar incluso cuando no sabíamos qué decir.
+      </p>
+    </div>
+    <img src="FOTO3.jpeg" />
+  </section>
+
+  <!-- PAGINA 5 -->
+  <section class="page split reverse stickers">
+    <span class="sticker s1">✨</span>
+    <span class="sticker s2">📸</span>
+    <div class="text">
+      <h2>Recuerdo 4</h2>
+      <p>
+        Esta amistad no fue perfecta,<br>
+        pero fue real.<br>
+        Y eso la hizo cómoda, honesta<br>
+        y necesaria en su propia forma.
+      </p>
+    </div>
+    <img src="FOTO4.jpeg" />
+  </section>
+
+  <!-- PAGINA 6 -->
+  <section class="page split">
+    <div class="text">
+      <h2>Recuerdo 5</h2>
+      <p>
+        Hay recuerdos que no hacen ruido,<br>
+        pero pesan bonito en el pecho.<br>
+        Este es uno de esos.<br>
+        Como tú, sin darte cuenta.
+      </p>
+    </div>
+    <img src="FOTO5.jpeg" />
+  </section>
+
+  <!-- PAGINA 7 -->
+  <section class="page split reverse">
+    <div class="text">
+      <h2>Recuerdo 6</h2>
+      <p>
+        No sé qué traerá el tiempo,<br>
+        pero sé lo que ya dejó.<br>
+        Y eso nadie lo quita.<br>
+        Gracias por formar parte de mi historia.
+      </p>
+      <div class="btns">
+        <button onclick="go(7)">Siguiente</button>
+      </div>
+    </div>
+    <img src="FOTO6.jpeg" />
+  </section>
+
+  <!-- PAGINA 8 FINAL -->
+  <section class="page center">
+    <h2>Gracias por existir, Edwin</h2>
+    <p>
+      No necesitaba una fecha especial.<br>
+      Solo quería que supieras que esta amistad importa.
+    </p>
+    <video controls>
+      <source src="VIDEO.mp4" type="video/mp4" />
+    </video>
+    <div class="btns">
+      <button onclick="go(2)">Atrás</button>
+    </div>
+  </section>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    function go(index) {
+      pages.forEach(page => page.classList.remove('active'));
+      pages[index].classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
